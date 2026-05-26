@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiMo Log Analyzer — Multi-Agent Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">⬡</span>
+                    <span class="logo-text">MiMo <span class="highlight">Log Analyzer</span></span>
+                </div>
+                <span class="version-badge">v1.0 — MiMo V2.5</span>
+            </div>
+            <div class="header-right">
+                <div class="agent-status" id="globalStatus">
+                    <span class="status-dot idle"></span>
+                    <span>Agents Idle</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Input Panel -->
+            <section class="panel input-panel">
+                <div class="panel-header">
+                    <h2>Log Input</h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-ghost" id="loadSampleBtn">Load Sample</button>
+                        <button class="btn btn-ghost" id="clearBtn">Clear</button>
+                    </div>
+                </div>
+                <textarea id="logInput" placeholder="Paste your server logs here...
+
+Example:
+[2024-01-15 08:23:11] ERROR: Connection refused to database server
+[2024-01-15 08:23:12] WARN: Retrying connection (attempt 2/5)
+[2024-01-15 08:23:14] INFO: Connection restored
+[2024-01-15 08:45:01] CRITICAL: Out of memory on worker-3
+[2024-01-15 08:45:02] ERROR: Process killed by OOM killer"></textarea>
+                <div class="input-footer">
+                    <span class="char-count" id="charCount">0 chars</span>
+                    <button class="btn btn-primary" id="analyzeBtn">
+                        <span class="btn-icon">▶</span> Launch Agents
+                    </button>
+                </div>
+            </section>
+
+            <!-- Agents Grid -->
+            <section class="agents-grid">
+                <!-- Parser Agent -->
+                <div class="agent-card" id="parserAgent">
+                    <div class="agent-header">
+                        <div class="agent-icon parser">P</div>
+                        <div class="agent-info">
+                            <h3>Parser Agent</h3>
+                            <p>Structure & categorize raw logs</p>
+                        </div>
+                        <span class="agent-badge" id="parserBadge">Idle</span>
+                    </div>
+                    <div class="agent-body" id="parserOutput">
+                        <div class="empty-state">
+                            <span class="empty-icon">⌗</span>
+                            <p>Awaiting log input...</p>
+                        </div>
+                    </div>
+                    <div class="agent-metrics" id="parserMetrics">
+                        <div class="metric">
+                            <span class="metric-label">Parsed</span>
+                            <span class="metric-value" id="parserParsed">—</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Categories</span>
+                            <span class="metric-value" id="parserCategories">—</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Time</span>
+                            <span class="metric-value" id="parserTime">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anomaly Agent -->
+                <div class="agent-card" id="anomalyAgent">
+                    <div class="agent-header">
+                        <div class="agent-icon anomaly">A</div>
+                        <div class="agent-info">
+                            <h3>Anomaly Agent</h3>
+                            <p>Detect patterns & outliers</p>
+                        </div>
+                        <span class="agent-badge" id="anomalyBadge">Idle</span>
+                    </div>
+                    <div class="agent-body" id="anomalyOutput">
+                        <div class="empty-state">
+                            <span class="empty-icon">△</span>
+                            <p>Awaiting parsed data...</p>
+                        </div>
+                    </div>
+                    <div class="agent-metrics" id="anomalyMetrics">
+                        <div class="metric">
+                            <span class="metric-label">Anomalies</span>
+                            <span class="metric-value" id="anomalyCount">—</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Severity</span>
+                            <span class="metric-value" id="anomalySeverity">—</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Time</span>
+                            <span class="metric-value" id="anomalyTime">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Agent -->
+                <div class="agent-card" id="summaryAgent">
+                    <div class="agent-header">
+                        <div class="agent-icon summary">S</div>
+                        <div class="agent-info">
+                            <h3>Summary Agent</h3>
+                            <p>Generate actionable insights</p>
+                        </div>
+                        <span class="agent-badge" id="summaryBadge">Idle</span>
+                    </div>
+                    <div class="agent-body" id="summaryOutput">
+                        <div class="empty-state">
+                            <span class="empty-icon">◎</span>
+                            <p>Awaiting analysis results...</p>
+                        </div>
+                    </div>
+                    <div class="agent-metrics" id="summaryMetrics">
+                        <div class="metric">
+                            <span class="metric-label">Insights</span>
+                            <span class="metric-value" id="summaryInsights">—</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Risk Score</span>
+                            <span class="metric-value" id="summaryRisk">—</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Time</span>
+                            <span class="metric-value" id="summaryTime">—</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final Report -->
+            <section class="panel report-panel" id="reportPanel" style="display:none;">
+                <div class="panel-header">
+                    <h2>Final Report</h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-ghost" id="exportBtn">Export JSON</button>
+                        <button class="btn btn-ghost" id="copyBtn">Copy</button>
+                    </div>
+                </div>
+                <div class="report-content" id="reportContent"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>Powered by <strong>MiMo V2.5</strong> — Multi-Agent Architecture</span>
+            <span class="footer-tech">3 Agents · Parallel Pipeline · Real-time Analysis</span>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
